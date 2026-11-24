@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+
+# Logs gerados por "py main.py" (refazem-se a qualquer momento; turnos.json tem >100 MB)
+logs/turnos.json
+logs/mensagens.json
+# Ficam no repositório: logs/cache_llm.json (repete a demonstração LLM sem chamar o modelo)
+#                       logs/experimentos.json (resultados da avaliação da configuração final)
+
+# Não pertence a este projeto
+casa_tiny_glade/
+
+# Configuração local do Claude Code
+.claude/

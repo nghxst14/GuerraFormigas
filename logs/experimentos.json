@@ -1,0 +1,351 @@
+{
+ "resumos": [
+  {
+   "candidata": "final",
+   "execucoes": 16,
+   "cumpre_tudo": 7,
+   "precoces": 0,
+   "sem_vencedora": 0,
+   "vitorias_A_B": [
+    9,
+    7
+   ],
+   "fim_mediana": 6000,
+   "fim_min_max": [
+    3700,
+    20450
+   ],
+   "dentro_duracao": 12,
+   "falhas_media": 0.36,
+   "quadrante_min_media": 0.23,
+   "contacto_inicio_media": 3.6,
+   "contacto_cresce": 15,
+   "visao_max_media": 4.48,
+   "visao_acima_max": 6,
+   "vel_trab_max": 3,
+   "log_MB_estimado_mediana": 146
+  }
+ ],
+ "execucoes": [
+  {
+   "candidata": "final",
+   "semente": 1,
+   "fim": 5150,
+   "vencedora": "B",
+   "precoce": false,
+   "falhas": 0.3847797614944509,
+   "quadrante_min": 0.21604527296937417,
+   "contacto_inicio": 2,
+   "contacto_cresce": true,
+   "contacto_total": 320,
+   "visao_max": 5.571428571428571,
+   "genes_fim": {
+    "visao": 5.571428571428571,
+    "velocidade": 1.4285714285714286,
+    "energia": 148.57142857142858
+   },
+   "vel_trab_max": 3,
+   "formigas_turno": 416859
+  },
+  {
+   "candidata": "final",
+   "semente": 2,
+   "fim": 9050,
+   "vencedora": "A",
+   "precoce": false,
+   "falhas": 0.32217808952364857,
+   "quadrante_min": 0.24425985424339786,
+   "contacto_inicio": 2,
+   "contacto_cresce": true,
+   "contacto_total": 1269,
+   "visao_max": 5.111111111111111,
+   "genes_fim": {
+    "visao": 1.75,
+    "velocidade": 1.5,
+    "energia": 142.5
+   },
+   "vel_trab_max": 3,
+   "formigas_turno": 1030060
+  },
+  {
+   "candidata": "final",
+   "semente": 3,
+   "fim": 6000,
+   "vencedora": "A",
+   "precoce": false,
+   "falhas": 0.35630556656662327,
+   "quadrante_min": 0.2267482274433477,
+   "contacto_inicio": 6,
+   "contacto_cresce": true,
+   "contacto_total": 650,
+   "visao_max": 3.75,
+   "genes_fim": {
+    "visao": 2.3,
+    "velocidade": 2.4,
+    "energia": 203.0
+   },
+   "vel_trab_max": 3,
+   "formigas_turno": 557982
+  },
+  {
+   "candidata": "final",
+   "semente": 4,
+   "fim": 5850,
+   "vencedora": "A",
+   "precoce": false,
+   "falhas": 0.3371054898582504,
+   "quadrante_min": 0.24600508905852417,
+   "contacto_inicio": 1,
+   "contacto_cresce": true,
+   "contacto_total": 992,
+   "visao_max": 3.0652173913043477,
+   "genes_fim": {
+    "visao": 2.1232876712328768,
+    "velocidade": 2.5753424657534247,
+    "energia": 155.75342465753425
+   },
+   "vel_trab_max": 3,
+   "formigas_turno": 788897
+  },
+  {
+   "candidata": "final",
+   "semente": 5,
+   "fim": 5500,
+   "vencedora": "A",
+   "precoce": false,
+   "falhas": 0.37690923842110835,
+   "quadrante_min": 0.23558162267839688,
+   "contacto_inicio": 11,
+   "contacto_cresce": true,
+   "contacto_total": 929,
+   "visao_max": 4.954545454545454,
+   "genes_fim": {
+    "visao": 3.15625,
+    "velocidade": 2.9791666666666665,
+    "energia": 153.33333333333334
+   },
+   "vel_trab_max": 3,
+   "formigas_turno": 765884
+  },
+  {
+   "candidata": "final",
+   "semente": 6,
+   "fim": 3700,
+   "vencedora": "B",
+   "precoce": false,
+   "falhas": 0.7035573122529644,
+   "quadrante_min": 0.15065502183406113,
+   "contacto_inicio": 2,
+   "contacto_cresce": false,
+   "contacto_total": 5,
+   "visao_max": 3.6666666666666665,
+   "genes_fim": {
+    "visao": 1.0,
+    "velocidade": 2.0,
+    "energia": 50.0
+   },
+   "vel_trab_max": 3,
+   "formigas_turno": 50054
+  },
+  {
+   "candidata": "final",
+   "semente": 7,
+   "fim": 13200,
+   "vencedora": "A",
+   "precoce": false,
+   "falhas": 0.31141210835900923,
+   "quadrante_min": 0.24298108205807928,
+   "contacto_inicio": 6,
+   "contacto_cresce": true,
+   "contacto_total": 1836,
+   "visao_max": 6.6,
+   "genes_fim": {
+    "visao": 3.4,
+    "velocidade": 2.4,
+    "energia": 197.0
+   },
+   "vel_trab_max": 3,
+   "formigas_turno": 1345171
+  },
+  {
+   "candidata": "final",
+   "semente": 8,
+   "fim": 6250,
+   "vencedora": "A",
+   "precoce": false,
+   "falhas": 0.40428716052643165,
+   "quadrante_min": 0.2399823866138265,
+   "contacto_inicio": 6,
+   "contacto_cresce": true,
+   "contacto_total": 761,
+   "visao_max": 3.3636363636363638,
+   "genes_fim": {
+    "visao": 2.869565217391304,
+    "velocidade": 2.717391304347826,
+    "energia": 157.7173913043478
+   },
+   "vel_trab_max": 3,
+   "formigas_turno": 682228
+  },
+  {
+   "candidata": "final",
+   "semente": 9,
+   "fim": 20450,
+   "vencedora": "B",
+   "precoce": false,
+   "falhas": 0.160377358490566,
+   "quadrante_min": 0.2450697983602925,
+   "contacto_inicio": 1,
+   "contacto_cresce": true,
+   "contacto_total": 4240,
+   "visao_max": 5.857142857142857,
+   "genes_fim": {
+    "visao": 4.0,
+    "velocidade": 2.25,
+    "energia": 227.5
+   },
+   "vel_trab_max": 3,
+   "formigas_turno": 2508256
+  },
+  {
+   "candidata": "final",
+   "semente": 10,
+   "fim": 5300,
+   "vencedora": "A",
+   "precoce": false,
+   "falhas": 0.4145332667760109,
+   "quadrante_min": 0.23303793962891167,
+   "contacto_inicio": 6,
+   "contacto_cresce": true,
+   "contacto_total": 478,
+   "visao_max": 3.6666666666666665,
+   "genes_fim": {
+    "visao": 2.942857142857143,
+    "velocidade": 2.3,
+    "energia": 147.0
+   },
+   "vel_trab_max": 3,
+   "formigas_turno": 523354
+  },
+  {
+   "candidata": "final",
+   "semente": 11,
+   "fim": 8500,
+   "vencedora": "B",
+   "precoce": false,
+   "falhas": 0.32950997469352883,
+   "quadrante_min": 0.23954957874270902,
+   "contacto_inicio": 0,
+   "contacto_cresce": true,
+   "contacto_total": 1444,
+   "visao_max": 3.1956521739130435,
+   "genes_fim": {
+    "visao": 2.9375,
+    "velocidade": 2.0,
+    "energia": 193.75
+   },
+   "vel_trab_max": 3,
+   "formigas_turno": 951368
+  },
+  {
+   "candidata": "final",
+   "semente": 12,
+   "fim": 11950,
+   "vencedora": "A",
+   "precoce": false,
+   "falhas": 0.23466277991254803,
+   "quadrante_min": 0.24182157184021696,
+   "contacto_inicio": 6,
+   "contacto_cresce": true,
+   "contacto_total": 2240,
+   "visao_max": 6.25,
+   "genes_fim": {
+    "visao": 4.615384615384615,
+    "velocidade": 2.8461538461538463,
+    "energia": 228.46153846153845
+   },
+   "vel_trab_max": 3,
+   "formigas_turno": 1378915
+  },
+  {
+   "candidata": "final",
+   "semente": 13,
+   "fim": 5250,
+   "vencedora": "B",
+   "precoce": false,
+   "falhas": 0.42035640849897193,
+   "quadrante_min": 0.2395339384907194,
+   "contacto_inicio": 1,
+   "contacto_cresce": true,
+   "contacto_total": 585,
+   "visao_max": 4.0,
+   "genes_fim": {
+    "visao": 4.0,
+    "velocidade": 2.0,
+    "energia": 177.5
+   },
+   "vel_trab_max": 3,
+   "formigas_turno": 523156
+  },
+  {
+   "candidata": "final",
+   "semente": 14,
+   "fim": 11800,
+   "vencedora": "B",
+   "precoce": false,
+   "falhas": 0.2841950861752842,
+   "quadrante_min": 0.23072625698324023,
+   "contacto_inicio": 1,
+   "contacto_cresce": true,
+   "contacto_total": 1448,
+   "visao_max": 5.285714285714286,
+   "genes_fim": {
+    "visao": 3.647798742138365,
+    "velocidade": 3.5723270440251573,
+    "energia": 189.49685534591194
+   },
+   "vel_trab_max": 3,
+   "formigas_turno": 1330255
+  },
+  {
+   "candidata": "final",
+   "semente": 15,
+   "fim": 4800,
+   "vencedora": "B",
+   "precoce": false,
+   "falhas": 0.38523710750303986,
+   "quadrante_min": 0.2280676605504587,
+   "contacto_inicio": 4,
+   "contacto_cresce": true,
+   "contacto_total": 470,
+   "visao_max": 3.4782608695652173,
+   "genes_fim": {
+    "visao": 3.026666666666667,
+    "velocidade": 3.026666666666667,
+    "energia": 160.66666666666666
+   },
+   "vel_trab_max": 3,
+   "formigas_turno": 479554
+  },
+  {
+   "candidata": "final",
+   "semente": 16,
+   "fim": 5850,
+   "vencedora": "A",
+   "precoce": false,
+   "falhas": 0.36245137169706465,
+   "quadrante_min": 0.24040978941377347,
+   "contacto_inicio": 2,
+   "contacto_cresce": true,
+   "contacto_total": 814,
+   "visao_max": 3.8125,
+   "genes_fim": {
+    "visao": 2.962962962962963,
+    "velocidade": 2.8641975308641974,
+    "energia": 155.30864197530863
+   },
+   "vel_trab_max": 3,
+   "formigas_turno": 644763
+  }
+ ]
+}
