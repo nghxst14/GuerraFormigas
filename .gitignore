@@ -12,3 +12,6 @@ casa_tiny_glade/
 
 # Configuração local do Claude Code
 .claude/
+
+# Contexto do Claude Code
+/Contexto para o Claude Code*.pdf
