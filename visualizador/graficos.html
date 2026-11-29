@@ -3,224 +3,125 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gráficos da Execução</title>
+<title>Gráficos da Simulação</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
-  :root {
-    color-scheme: light;
-    --page: #f9f9f7; --surface-1: #fcfcfb; --text-primary: #0b0b0b; --text-secondary: #52514e; --muted: #898781;
-    --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11,11,11,0.10);
-    --series-1: #2a78d6; --series-2: #eb6834; --series-3: #1baf7a;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:where(:not([data-theme="light"])) {
-      color-scheme: dark;
-      --page: #0d0d0d; --surface-1: #1a1a19; --text-primary: #f0efec; --text-secondary: #c3c2b7; --muted: #898781;
-      --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
-      --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70;
-    }
-  }
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --page: #0d0d0d; --surface-1: #1a1a19; --text-primary: #f0efec; --text-secondary: #c3c2b7; --muted: #898781;
-    --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
-    --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70;
-  }
+  :root { color-scheme: light; --page:#f9f9f7; --surface:#fcfcfb; --texto:#0b0b0b; --texto2:#52514e; --mut:#898781; --grelha:#e1e0d9; --eixo:#c3c2b7;
+          --bd:rgba(11,11,11,.1); --colA:#2a78d6; --colB:#eb6834; --s3:#1baf7a; }
+  @media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) { color-scheme: dark; --page:#0d0d0d; --surface:#1a1a19; --texto:#f0efec; --texto2:#c3c2b7;
+          --grelha:#2c2c2a; --eixo:#383835; --bd:rgba(255,255,255,.1); --colA:#3987e5; --colB:#d95926; --s3:#199e70; } }
   * { box-sizing: border-box; }
-  body { margin: 0; padding: 16px; background: var(--page); color: var(--text-primary); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
-  h1 { font-size: 20px; margin: 0; } .sub { color: var(--text-secondary); font-size: 13px; }
-  .filtros { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-  select, button, a.btn { font: inherit; padding: 5px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-1); color: var(--text-primary); cursor: pointer; text-decoration: none; }
-  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 12px; }
-  .tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
-  .tile .v { font-size: 24px; font-weight: 600; } .tile .l { color: var(--text-secondary); font-size: 12px; }
-  .grelha { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 12px; }
-  .grelha3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; margin-top: 12px; }
-  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; min-width: 0; }
-  .card h2 { font-size: 14px; margin: 0 0 2px; } .card p { margin: 0 0 8px; color: var(--text-secondary); font-size: 12px; }
-  .graf { position: relative; height: 240px; } .graf.pequeno { height: 180px; }
-  h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-secondary); margin: 22px 0 8px; }
-  .tabela { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
-  th, td { text-align: right; padding: 4px 10px; border-bottom: 1px solid var(--grid); white-space: nowrap; } th { color: var(--text-secondary); font-weight: 500; }
-  th:first-child, td:first-child { text-align: left; }
-  #erro { color: #d03b3b; }
+  body { margin:0; padding:16px; background:var(--page); color:var(--texto); font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  header { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:baseline; margin-bottom:14px; }
+  h1 { font-size:20px; margin:0; } .sub { color:var(--texto2); font-size:13px; } #erro { color:#d03b3b; }
+  a.btn { font:inherit; padding:5px 12px; border:1px solid var(--bd); border-radius:6px; background:var(--surface); color:var(--texto); text-decoration:none; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-bottom:12px; }
+  .tile, .card { background:var(--surface); border:1px solid var(--bd); border-radius:10px; padding:10px 12px; min-width:0; }
+  .tile .v { font-size:24px; font-weight:600; } .tile .l, .card p { color:var(--texto2); font-size:12px; margin:0; }
+  .grelha { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr)); gap:12px; margin-bottom:12px; }
+  .card h2 { font-size:14px; margin:0 0 2px; } .graf { position:relative; height:230px; margin-top:6px; }
+  h3 { font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:var(--texto2); margin:18px 0 8px; }
+  .tabela { overflow-x:auto; } table { border-collapse:collapse; width:100%; font-size:13px; font-variant-numeric:tabular-nums; }
+  th, td { text-align:right; padding:4px 10px; border-bottom:1px solid var(--grelha); white-space:nowrap; } th { color:var(--texto2); font-weight:500; } th:first-child, td:first-child { text-align:left; }
 </style>
 </head>
 <body>
 <header>
-  <div><h1>Gráficos da execução</h1><div class="sub" id="info">a carregar logs/turnos.json…</div></div>
-  <div class="filtros">
-    <label>Colónia <select id="col"></select></label>
-    <button id="recarregar">Recarregar</button>
-    <a class="btn" href="index.html">← Mapa</a>
-  </div>
+  <div><h1>Gráficos da simulação</h1><div class="sub" id="info">a carregar…</div></div>
+  <a class="btn" href="index.html">← Mapa</a>
 </header>
 <div id="erro"></div>
-<div id="comparacao">
-<h3 style="margin-top:4px">Comparação entre colónias</h3>
-<div class="grelha">
-  <div class="card"><h2>Exploradoras por colónia</h2><p>Quem cresce, quem declina</p><div class="graf"><canvas id="cPop"></canvas></div></div>
-  <div class="card"><h2>Contacto: fontes disputadas por período</h2><p>Fontes encontradas ou recolhidas pelas duas colónias no mesmo período</p><div class="graf"><canvas id="cDisp"></canvas></div></div>
-  <div class="card"><h2>Stock por colónia</h2><p>Comida guardada no ninho (unidades)</p><div class="graf"><canvas id="cStock"></canvas></div></div>
-  <div class="card"><h2>Energia média por colónia</h2><p>O gene que mais responde à competição pelo alcance</p><div class="graf"><canvas id="cEnergia"></canvas></div></div>
-  <div class="card"><h2>Visão média por colónia</h2><p>raio em células</p><div class="graf"><canvas id="cVisao"></canvas></div></div>
-  <div class="card"><h2>Velocidade média por colónia</h2><p>passos por turno</p><div class="graf"><canvas id="cVelocidade"></canvas></div></div>
-</div>
-<h3>Detalhe de uma colónia (escolhe acima)</h3>
-</div>
 <div class="tiles" id="tiles"></div>
 
+<h3>Populações e comida</h3>
 <div class="grelha">
-  <div class="card"><h2>População</h2><p>Exploradoras e trabalhadoras ao longo dos turnos</p><div class="graf"><canvas id="gPop"></canvas></div></div>
-  <div class="card"><h2>Taxa de sucesso por período</h2><p>Saídas das exploradoras com comida ÷ total de saídas, em cada período de avaliação</p><div class="graf"><canvas id="gTaxa"></canvas></div></div>
-  <div class="card"><h2>Comida</h2><p>Stock no ninho e comida que resta no mapa (unidades)</p><div class="graf"><canvas id="gComida"></canvas></div></div>
-  <div class="card"><h2>Nascimentos e mortes por período</h2><p>Exploradoras e trabalhadoras somadas (as mortes incluem as mortes por fome)</p><div class="graf"><canvas id="gVida"></canvas></div></div>
+  <div class="card"><h2>Exploradoras</h2><p>Quem cresce e quem declina</p><div class="graf"><canvas id="gExpl"></canvas></div></div>
+  <div class="card"><h2>Trabalhadoras</h2><p>Crescem quando estão ocupadas e há stock</p><div class="graf"><canvas id="gTrab"></canvas></div></div>
+  <div class="card"><h2>Stock no ninho</h2><p>Comida guardada (unidades)</p><div class="graf"><canvas id="gStock"></canvas></div></div>
+  <div class="card"><h2>Contacto: fontes disputadas por ciclo</h2><p>Fontes usadas pelas duas colónias no mesmo ciclo</p><div class="graf"><canvas id="gDisp"></canvas></div></div>
+  <div class="card"><h2>Taxa de sucesso por ciclo</h2><p>Saídas das exploradoras que encontraram comida nova</p><div class="graf"><canvas id="gTaxa"></canvas></div></div>
+  <div class="card"><h2>Nascimentos e mortes por ciclo</h2><p>As duas colónias somadas</p><div class="graf"><canvas id="gVida"></canvas></div></div>
 </div>
 
-<h3>Genes médios das exploradoras ao longo do tempo</h3>
-<div class="grelha3">
-  <div class="card"><h2>Visão</h2><p>raio em células</p><div class="graf pequeno"><canvas id="gVisao"></canvas></div></div>
-  <div class="card"><h2>Velocidade</h2><p>passos por turno</p><div class="graf pequeno"><canvas id="gVelocidade"></canvas></div></div>
-  <div class="card"><h2>Energia</h2><p>energia por saída</p><div class="graf pequeno"><canvas id="gEnergia"></canvas></div></div>
+<h3>Evolução dos genes (média por colónia, no fim de cada ciclo)</h3>
+<div class="grelha">
+  <div class="card"><h2>Visão das exploradoras</h2><p>raio em células</p><div class="graf"><canvas id="gVisao"></canvas></div></div>
+  <div class="card"><h2>Velocidade das exploradoras</h2><p>passos por turno</p><div class="graf"><canvas id="gVel"></canvas></div></div>
+  <div class="card"><h2>Energia das exploradoras</h2><p>alcance = metade da energia ÷ custo por passo</p><div class="graf"><canvas id="gEnergia"></canvas></div></div>
+  <div class="card"><h2>Velocidade das trabalhadoras</h2><p>células por turno (1 a 3)</p><div class="graf"><canvas id="gVelTrab"></canvas></div></div>
 </div>
 
-<h3>Distribuição dos genes no fim da execução</h3>
-<div class="grelha3">
-  <div class="card"><h2>Visão</h2><p>nº de exploradoras por valor</p><div class="graf pequeno"><canvas id="dVisao"></canvas></div></div>
-  <div class="card"><h2>Velocidade</h2><p>nº de exploradoras por valor</p><div class="graf pequeno"><canvas id="dVelocidade"></canvas></div></div>
-  <div class="card"><h2>Energia</h2><p>nº de exploradoras por valor</p><div class="graf pequeno"><canvas id="dEnergia"></canvas></div></div>
-</div>
-
-<h3>Tabela por período</h3>
+<h3>Tabela por ciclo</h3>
 <div class="card tabela"><table id="tab"></table></div>
 
+<script src="log.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-const cor = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-let dados = [], graficos = [];
+const COLONIAS = ['A', 'B'];
+const cor = nome => cssVar(nome === 'A' ? '--colA' : nome === 'B' ? '--colB' : '--s3');
 
-function opcoesBase(titY, extra = {}) {
+function opcoes(titulo, extra = {}) {
   return {
-    responsive: true, maintainAspectRatio: false, animation: false,
-    interaction: { mode: 'index', intersect: false },
-    plugins: {
-      legend: { display: extra.legenda ?? false, position: 'top', align: 'start',
-                labels: { color: cor('--text-secondary'), boxWidth: 12, boxHeight: 12, useBorderRadius: true, borderRadius: 2 } },
-      tooltip: { backgroundColor: cor('--surface-1'), titleColor: cor('--text-primary'), bodyColor: cor('--text-secondary'),
-                 borderColor: cor('--axis'), borderWidth: 1, padding: 8, boxPadding: 4, usePointStyle: true }
-    },
+    responsive: true, maintainAspectRatio: false, animation: false, normalized: true,
+    interaction: {mode: 'index', intersect: false},
+    plugins: {legend: {display: extra.legenda ?? true, align: 'start', labels: {color: cssVar('--texto2'), boxWidth: 12, boxHeight: 12}},
+              tooltip: {backgroundColor: cssVar('--surface'), titleColor: cssVar('--texto'), bodyColor: cssVar('--texto2'), borderColor: cssVar('--eixo'), borderWidth: 1}},
     scales: {
-      x: { type: extra.xTipo ?? 'linear', title: { display: true, text: extra.xTitulo ?? 'turno', color: cor('--muted') },
-           ticks: { color: cor('--muted'), maxTicksLimit: 8 }, grid: { display: false }, border: { color: cor('--axis') } },
-      y: { beginAtZero: extra.zero ?? true, suggestedMax: extra.max, title: { display: !!titY, text: titY, color: cor('--muted') },
-           ticks: { color: cor('--muted'), maxTicksLimit: 6, precision: extra.precisao }, grid: { color: cor('--grid') }, border: { display: false } }
+      x: {type: extra.categorias ? 'category' : 'linear', title: {display: true, text: extra.xTitulo || 'turno', color: cssVar('--mut')},
+          ticks: {color: cssVar('--mut'), maxTicksLimit: 8}, grid: {display: false}, border: {color: cssVar('--eixo')}},
+      y: {beginAtZero: extra.zero ?? true, max: extra.max, title: {display: !!titulo, text: titulo, color: cssVar('--mut')},
+          ticks: {color: cssVar('--mut'), maxTicksLimit: 6}, grid: {color: cssVar('--grelha')}, border: {display: false}}
     }
   };
 }
-const linha = (rotulo, pontos, c) => ({ label: rotulo, data: pontos, borderColor: cor(c), backgroundColor: cor(c),
-  borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, tension: 0, spanGaps: false });
-const barra = (rotulo, valores, c) => ({ label: rotulo, data: valores, backgroundColor: cor(c), borderRadius: { topLeft: 4, topRight: 4 },
-  borderSkipped: 'bottom', borderColor: cor('--surface-1'),
-  // com muitas barras (ciclos curtos) o contorno da cor do fundo tapava-as: só há contorno se houver espaço
-  borderWidth: valores.length > 40 ? 0 : { left: 1, right: 1 }, maxBarThickness: 36 });
+const linha = (rotulo, pontos, c) => ({label: rotulo, data: pontos, borderColor: c, backgroundColor: c, borderWidth: 2, pointRadius: 0, tension: 0});
+const barras = (rotulo, valores, c) => ({label: rotulo, data: valores, backgroundColor: c, borderRadius: 2});
+const grafico = (id, tipo, data, opts) => new Chart($(id), {type: tipo, data, options: opts});
 
-function novo(id, tipo, data, opcoes) { graficos.push(new Chart($(id), { type: tipo, data, options: opcoes })); }
-
-function desenhar() {
-  graficos.forEach(g => g.destroy()); graficos = [];
-  const nome = $('col').value;
-  const P = dados[0].periodo || 150;
-  const serie = f => dados.map(d => ({ x: d.turno, y: f(d.colonias[nome], d) }));
-  const ult = dados[dados.length - 1], cu = ult.colonias[nome];
-
-  // períodos de avaliação: diferenças de contadores entre fronteiras
-  const periodos = [];
-  for (let t = P; t < dados.length; t += P) {
-    const a = dados[t - P].colonias[nome], b = dados[t].colonias[nome];
-    const ok = b.contadores.saidas_com_sucesso - a.contadores.saidas_com_sucesso;
-    const ko = b.contadores.saidas_sem_sucesso - a.contadores.saidas_sem_sucesso;
-    const ev = b.eventos || [];
-    periodos.push({ fim: t, ok, ko, taxa: ok + ko ? ok / (ok + ko) : null,
-      nasc: ev.filter(e => e.resultado === 'reproduz' || e.resultado === 'nova_trabalhadora').length,
-      mortes: ev.filter(e => e.resultado === 'morte' || e.resultado === 'morte_trabalhadora').length
-              + ev.filter(e => e.resultado === 'fome').reduce((s, e) => s + e.mortas.length, 0),
-      expl: b.n_exploradoras, trab: b.n_trabalhadoras, genes: b.genes_medios, stock: b.stock });
-  }
-
-  // comparação entre colónias (cor = colónia, ordem fixa: A = série 1, B = série 2)
-  const nomes = Object.keys(dados[0].colonias);
-  $('comparacao').style.display = nomes.length > 1 ? '' : 'none';
-  if (nomes.length > 1) {
-    const corCol = k => ['--series-1', '--series-2', '--series-3'][k % 3];
-    const porCol = f => nomes.map((n, k) => linha(`Colónia ${n}`, dados.map(d => ({ x: d.turno, y: f(d.colonias[n]) })), corCol(k)));
-    novo('cPop', 'line', { datasets: porCol(c => c.n_exploradoras) }, opcoesBase('exploradoras', { legenda: true, precisao: 0 }));
-    novo('cStock', 'line', { datasets: porCol(c => c.stock) }, opcoesBase('unidades', { legenda: true, precisao: 0 }));
-    for (const [g, id] of [['energia', 'cEnergia'], ['visao', 'cVisao'], ['velocidade', 'cVelocidade']])
-      novo(id, 'line', { datasets: porCol(c => c.genes_medios ? c.genes_medios[g] : null) }, opcoesBase('', { legenda: true, zero: false }));
-    const disp = dados.filter(d => d.fontes_disputadas !== null && d.fontes_disputadas !== undefined);
-    novo('cDisp', 'bar', { labels: disp.map(d => `${d.turno - P}–${d.turno}`),
-                           datasets: [barra('Fontes disputadas', disp.map(d => d.fontes_disputadas), '--series-3')] },
-         opcoesBase('fontes', { xTipo: 'category', xTitulo: 'período (turnos)', precisao: 0 }));
-  }
-
-  // indicadores principais
-  const tot = cu.contadores.saidas_com_sucesso + cu.contadores.saidas_sem_sucesso;
-  const nascT = periodos.reduce((s, p) => s + p.nasc, 0), morT = periodos.reduce((s, p) => s + p.mortes, 0);
-  $('tiles').innerHTML = [
-    [cu.n_exploradoras, `exploradoras (começou com ${dados[0].colonias[nome].n_exploradoras})`],
-    [cu.n_trabalhadoras, `trabalhadoras (começou com ${dados[0].colonias[nome].n_trabalhadoras})`],
-    [tot ? Math.round(100 * cu.contadores.saidas_com_sucesso / tot) + '%' : '–', `saídas com sucesso (${tot} saídas)`],
-    [cu.stock, 'stock final'], [nascT, 'nascimentos'], [morT, 'mortes'],
-  ].map(([v, l]) => `<div class="tile"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
-
-  novo('gPop', 'line', { datasets: [linha('Exploradoras', serie(c => c.n_exploradoras), '--series-1'),
-                                     linha('Trabalhadoras', serie(c => c.n_trabalhadoras), '--series-2')] },
-       opcoesBase('formigas', { legenda: true, precisao: 0 }));
-  novo('gTaxa', 'bar', { labels: periodos.map(p => `${p.fim - P}–${p.fim}`),
-                         datasets: [barra('Taxa de sucesso (%)', periodos.map(p => p.taxa === null ? null : Math.round(p.taxa * 100)), '--series-1')] },
-       opcoesBase('% de saídas com sucesso', { xTipo: 'category', xTitulo: 'período (turnos)', max: 100 }));
-  novo('gComida', 'line', { datasets: [linha('Stock no ninho', serie(c => c.stock), '--series-1'),
-                                        linha('Comida no mapa', serie((c, d) => d.fontes.reduce((s, f) => s + f.qtd, 0)), '--series-2')] },
-       opcoesBase('unidades', { legenda: true, precisao: 0 }));
-  novo('gVida', 'bar', { labels: periodos.map(p => `${p.fim - P}–${p.fim}`),
-                         datasets: [barra('Nascimentos', periodos.map(p => p.nasc), '--series-1'),
-                                    barra('Mortes', periodos.map(p => p.mortes), '--series-2')] },
-       opcoesBase('formigas', { xTipo: 'category', xTitulo: 'período (turnos)', legenda: true, precisao: 0 }));
-
-  // genes médios (um gráfico por gene: escalas diferentes, nunca dois eixos)
-  const genes = [['visao', 'gVisao', 'dVisao', 'Visão'], ['velocidade', 'gVelocidade', 'dVelocidade', 'Velocidade'], ['energia', 'gEnergia', 'dEnergia', 'Energia']];
-  for (const [g, idT, idD, rot] of genes) {
-    novo(idT, 'line', { datasets: [linha(`${rot} média`, serie(c => c.genes_medios ? c.genes_medios[g] : null), '--series-3')] },
-         opcoesBase('', { zero: false }));
-    const vals = ult.formigas.filter(a => a.colonia === nome && a.tipo === 'exploradora').map(a => a.genes[g]);
-    const contagem = {}; vals.forEach(v => contagem[v] = (contagem[v] || 0) + 1);
-    const chaves = Object.keys(contagem).map(Number).sort((a, b) => a - b);
-    novo(idD, 'bar', { labels: chaves, datasets: [barra('Exploradoras', chaves.map(k => contagem[k]), '--series-3')] },
-         opcoesBase('', { xTipo: 'category', xTitulo: rot.toLowerCase(), precisao: 0 }));
-  }
-
-  // tabela (também serve de vista acessível dos gráficos)
-  const fmt = v => v === null || v === undefined ? '–' : v;
-  $('tab').innerHTML = '<tr><th>período</th><th>exploradoras</th><th>trabalhadoras</th><th>saídas ✓</th><th>saídas ✗</th><th>taxa</th><th>nasc.</th><th>mortes</th><th>stock</th><th>visão</th><th>velocidade</th><th>energia</th></tr>' +
-    periodos.map(p => `<tr><td>${p.fim - P}–${p.fim}</td><td>${p.expl}</td><td>${p.trab}</td><td>${p.ok}</td><td>${p.ko}</td><td>${p.taxa === null ? '–' : Math.round(p.taxa * 100) + '%'}</td><td>${p.nasc}</td><td>${p.mortes}</td><td>${p.stock}</td><td>${fmt(p.genes?.visao)}</td><td>${fmt(p.genes?.velocidade)}</td><td>${fmt(p.genes?.energia)}</td></tr>`).join('');
-
-  $('info').textContent = `${dados.length - 1} turnos · mapa ${dados[0].mapa.join('×')} · período de avaliação ${P} turnos`;
-}
-
-async function carregar() {
+async function iniciar() {
   try {
-    dados = await (await fetch('../logs/turnos.json?t=' + Date.now(), { cache: 'no-store' })).json();
-    for (let k = 1; k < dados.length; k++) if (!dados[k].fontes) dados[k].fontes = dados[k-1].fontes;   // fontes só gravadas quando mudam
-    const nomes = Object.keys(dados[0].colonias), atual = $('col').value;
-    $('col').innerHTML = nomes.map(n => `<option ${n === atual ? 'selected' : ''}>${n}</option>`).join('');
-    $('erro').textContent = '';
-    desenhar();
-  } catch (e) { $('erro').textContent = 'Não consegui ler logs/turnos.json (corre py main.py e abre isto pelo servidor). ' + e; }
+    const sim = await carregarSimulacao();
+    const T = sim.turnos, ciclos = sim.ciclos, C = sim.inicio.ciclo;
+    const porColonia = (f) => COLONIAS.map(n => linha(`Colónia ${n}`, T.map(d => ({x: d.t, y: f(d, n)})), cor(n)));
+    const conta = (d, n, expl) => d.f.reduce((s, a) => s + (coloniaDe(a[0]) === n && eExploradora(a[0]) === expl), 0);
+
+    grafico('gExpl', 'line', {datasets: porColonia((d, n) => conta(d, n, true))}, opcoes('exploradoras'));
+    grafico('gTrab', 'line', {datasets: porColonia((d, n) => conta(d, n, false))}, opcoes('trabalhadoras'));
+    grafico('gStock', 'line', {datasets: porColonia((d, n) => d.c[n][0])}, opcoes('unidades'));
+
+    const rotulos = ciclos.map(k => `${k.t - C}–${k.t}`);
+    grafico('gDisp', 'bar', {labels: rotulos, datasets: [barras('Fontes disputadas', ciclos.map(k => k.disp), cor())]},
+            opcoes('fontes', {categorias: true, xTitulo: 'ciclo (turnos)', legenda: false}));
+    // taxa de sucesso no ciclo = diferença dos contadores entre o fim de um ciclo e o anterior
+    const taxa = n => ciclos.map((k, j) => {
+      const [, ok, ko] = k.c[n], [, ok0, ko0] = j ? ciclos[j - 1].c[n] : [0, 0, 0];
+      const tot = ok - ok0 + ko - ko0;
+      return tot ? Math.round(100 * (ok - ok0) / tot) : null;
+    });
+    grafico('gTaxa', 'line', {labels: rotulos, datasets: COLONIAS.map(n => ({...linha(`Colónia ${n}`, taxa(n), cor(n)), spanGaps: false}))},
+            opcoes('% com comida', {categorias: true, xTitulo: 'ciclo (turnos)', max: 100}));
+    const porCiclo = (filtro) => ciclos.map(k => sim.eventos.filter(e => e.t === k.t && filtro(e)).length);
+    const nasc = porCiclo(e => e.e === 'nasce'), mort = porCiclo(e => e.e === 'morre');
+    grafico('gVida', 'bar', {labels: rotulos, datasets: [barras('Nascimentos', nasc, cor('A')), barras('Mortes', mort, cor('B'))]},
+            opcoes('formigas', {categorias: true, xTitulo: 'ciclo (turnos)'}));
+
+    const gene = (id, chave, titulo) => grafico(id, 'line', {labels: ciclos.map(k => k.t),
+      datasets: COLONIAS.map(n => linha(`Colónia ${n}`, ciclos.map(k => k.g[n]?.[chave] ?? null), cor(n)))}, opcoes(titulo, {categorias: true, zero: false}));
+    gene('gVisao', 'visao', 'células'); gene('gVel', 'velocidade', 'passos/turno'); gene('gEnergia', 'energia', 'energia'); gene('gVelTrab', 'vel_trabalhadoras', 'células/turno');
+
+    const fim = sim.fim, total = k => sim.eventos.filter(e => e.t > 0 && e.e === k).length;
+    $('tiles').innerHTML = [
+      [fim ? fim.turno : '–', 'turnos'], [fim?.vencedora ? 'Colónia ' + fim.vencedora : '—', fim ? fim.resultado : 'sem fim registado'],
+      [total('nasce'), 'nascimentos'], [total('morre'), 'mortes'], [total('muta'), 'mutações'], [ciclos.reduce((s, k) => s + k.disp, 0), 'fontes disputadas (total)'],
+    ].map(([v, l]) => `<div class="tile"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+    $('tab').innerHTML = '<tr><th>ciclo</th>' + COLONIAS.map(n => `<th>${n}: taxa</th><th>${n}: visão</th><th>${n}: vel.</th><th>${n}: energia</th>`).join('') + '<th>disputadas</th><th>nasc.</th><th>mortes</th></tr>' +
+      ciclos.map((k, j) => `<tr><td>${rotulos[j]}</td>` + COLONIAS.map(n => { const g = k.g[n] || {}, t = taxa(n)[j];
+        return `<td>${t === null ? '–' : t + '%'}</td><td>${g.visao ?? '–'}</td><td>${g.velocidade ?? '–'}</td><td>${g.energia ?? '–'}</td>`; }).join('') +
+        `<td>${k.disp}</td><td>${nasc[j]}</td><td>${mort[j]}</td></tr>`).join('');
+    $('info').textContent = `semente ${sim.inicio.semente} · ${T.length - 1} turnos · mapa ${sim.inicio.mapa.join('×')} · ciclos de ${C} turnos`;
+  } catch (e) { $('erro').textContent = e.message; }
 }
-$('col').onchange = desenhar; $('recarregar').onclick = carregar;
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => dados.length && desenhar());
-carregar();
+iniciar();
 </script>
 </body>
 </html>

@@ -3,202 +3,160 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Visualizador da Colónia</title>
+<title>Colónias de Formigas</title>
 <style>
-  :root { --bg:#fafaf7; --fg:#1d1d1b; --mut:#6b6b66; --card:#fff; --bd:#e3e3dc; --cel:#f1efe6; --ninho:#8d5a2b; --comida:#3f9142; --expl:#2f6fd0; --trab:#c2410c; --colA:#2a78d6; --colB:#eb6834; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#1a1a18; --fg:#ecece6; --mut:#9a9a92; --card:#242421; --bd:#3a3a35; --cel:#2b2b27; --ninho:#c98a52; --comida:#6fcf74; --expl:#6aa3ff; --trab:#ff9a5c; --colA:#3987e5; --colB:#d95926; } }
+  :root { --bg:#fafaf7; --fg:#1d1d1b; --mut:#6b6b66; --card:#fff; --bd:#e3e3dc; --cel:#f1efe6; --comida:#3f9142; --colA:#2a78d6; --colB:#eb6834; --erro:#d23c3c; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1a1a18; --fg:#ecece6; --mut:#9a9a92; --card:#242421; --bd:#3a3a35; --cel:#2b2b27; --comida:#6fcf74; --colA:#3987e5; --colB:#d95926; } }
+  * { box-sizing: border-box; }
   body { margin:0; padding:16px; background:var(--bg); color:var(--fg); font:14px/1.45 system-ui,sans-serif; }
+  h1 { font-size:18px; margin:0 0 10px; } #fim { font-size:14px; font-weight:500; color:var(--mut); }
   .wrap { display:flex; flex-wrap:wrap; gap:16px; align-items:flex-start; }
-  canvas { background:var(--card); border:1px solid var(--bd); border-radius:10px; max-width:100%; }
-  .esq { width:600px; max-width:100%; } .esq canvas { display:block; width:100%; height:auto; }
-  .lado { flex:1; min-width:240px; }
+  .esq { width:600px; max-width:100%; } canvas { display:block; width:100%; height:auto; background:var(--card); border:1px solid var(--bd); border-radius:10px; }
+  .lado { flex:1; min-width:260px; }
   .card { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:10px 12px; margin-bottom:10px; }
-  h1 { font-size:18px; margin:0 0 10px; } h2 { font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--mut); margin:0 0 6px; }
-  .n { font-size:22px; font-weight:600; font-variant-numeric:tabular-nums; } .par { display:flex; gap:20px; flex-wrap:wrap; }
-  .par div small { display:block; color:var(--mut); font-size:12px; font-weight:400; }
-  button { font:inherit; padding:5px 12px; border:1px solid var(--bd); border-radius:6px; background:var(--card); color:var(--fg); cursor:pointer; }
-  input[type=range] { width:100%; } .ctl { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-top:6px; }
-  #msgs { list-style:none; margin:0; padding:0; max-height:300px; overflow-y:auto; font-size:13px; }
-  #msgs li { padding:4px 0 4px 8px; border-left:3px solid var(--bd); margin-bottom:3px; color:var(--mut); }
-  #msgs li.agora { color:var(--fg); background:color-mix(in srgb, var(--bd) 35%, transparent); }
-  #msgs b { font-weight:600; } #msgs .q { display:block; font-style:italic; }
-  #msgs .relatorio { border-color:var(--expl); } #msgs .conselho { border-color:#9b6bd6; } #msgs .decisao, #msgs .ordem { border-color:var(--ninho); }
-  #msgs .entrega, #msgs .fonte_esgotada { border-color:var(--trab); } #msgs .evento { border-color:var(--comida); } #msgs .erro { border-color:#d23c3c; }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--mut); margin:0 0 6px; }
   table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; } td,th { text-align:left; padding:2px 6px 2px 0; font-size:13px; } th { color:var(--mut); font-weight:500; }
+  .ctl { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-top:6px; } input[type=range] { width:100%; }
+  button, select { font:inherit; padding:5px 12px; border:1px solid var(--bd); border-radius:6px; background:var(--card); color:var(--fg); cursor:pointer; }
+  .nota { color:var(--mut); font-size:12px; margin-top:6px; }
+  .quad { display:inline-block; width:10px; height:10px; border-radius:2px; }
+  #msgs { list-style:none; margin:0; padding:0; max-height:320px; overflow-y:auto; font-size:13px; }
+  #msgs li { padding:4px 0 4px 8px; border-left:3px solid var(--bd); margin-bottom:3px; color:var(--mut); }
+  #msgs li.agora { color:var(--fg); } #msgs b { font-weight:600; } #msgs i { display:block; }
+  #msgs .relatorio { border-color:var(--colA); } #msgs .conselho { border-color:#9b6bd6; } #msgs .decisao, #msgs .ordem { border-color:var(--mut); }
+  #msgs .entrega, #msgs .fonte_esgotada { border-color:var(--colB); } #msgs .evento { border-color:var(--comida); } #msgs .erro { border-color:var(--erro); }
 </style>
 </head>
 <body>
-<h1>Colónia de formigas — <span id="t">turno 0</span> <span id="fim" style="font-size:14px;font-weight:500;color:var(--mut)"></span></h1>
+<h1>Colónias de formigas — <span id="t">turno 0</span> <span id="fim"></span></h1>
 <div class="wrap">
   <div class="esq">
     <canvas id="c" width="600" height="600"></canvas>
     <div class="card" style="margin-top:10px"><h2>Controlo</h2>
       <input type="range" id="sl" min="0" max="0" value="0">
-      <div class="ctl"><button id="pl">▶ Play</button><button id="pr">◀</button><button id="nx">▶</button>
-        <label>velocidade <select id="vel"><option value="900">lenta</option><option value="450">normal</option><option value="150" selected>rápida</option><option value="40">muito rápida</option><option value="5">máxima</option></select></label>
-        <a href="graficos.html" target="_blank"><button>📈 Gráficos da execução</button></a></div>
-      <div class="mut" id="msg" style="color:var(--mut);margin-top:6px"></div></div>
+      <div class="ctl">
+        <button id="pl">▶ Play</button><button id="pr">◀</button><button id="nx">▶</button>
+        <label>velocidade <select id="vel"><option value="450">normal</option><option value="150" selected>rápida</option><option value="40">muito rápida</option><option value="5">máxima</option></select></label>
+        <a href="graficos.html" target="_blank"><button>📈 Gráficos</button></a>
+      </div>
+      <div class="nota" id="msg">a carregar…</div>
+    </div>
   </div>
   <div class="lado">
-    <div class="card"><h2>Saídas das exploradoras</h2>
-      <div class="par"><div class="n" id="ok">0<small>com sucesso</small></div><div class="n" id="ko">0<small>sem sucesso</small></div><div class="n" id="pc">–<small>falhadas</small></div></div></div>
-    <div class="card"><h2>Comida</h2><div class="par"><div class="n" id="rest">0<small>restante no mapa</small></div><div class="n" id="stock">0<small>stock no ninho</small></div></div></div>
-    <div class="card"><h2>Colónias</h2><table id="coltab"></table>
-      <div style="color:var(--mut);font-size:12px;margin-top:4px">● exploradora · ■ trabalhadora · cor = colónia</div></div>
-    <div class="card"><h2>Evolução (exploradoras, todas as colónias)</h2><div class="par">
-      <div class="n" id="pop">0<small>exploradoras</small></div><div class="n" id="ptrab">0<small>trabalhadoras</small></div><div class="n" id="vis">–<small>visão média</small></div>
-      <div class="n" id="gen">–<small>geração máx.</small></div><div class="n" id="mut">0<small>mutações</small></div><div class="n" id="nasc">0<small>nascimentos</small></div><div class="n" id="mort">0<small>mortes</small></div></div></div>
-    <div class="card"><h2>Mensagens entre agentes <span id="nmsg" style="text-transform:none;letter-spacing:0"></span></h2><ul id="msgs"></ul></div>
+    <div class="card"><h2>Colónias</h2><table id="cols"></table>
+      <div class="nota">● exploradora · ■ trabalhadora · quadrado à volta = raio de visão · cor = colónia</div></div>
+    <div class="card"><h2>Evolução até agora</h2><table id="evo"></table></div>
+    <div class="card"><h2>Mensagens entre agentes e eventos <span id="nmsg"></span></h2><ul id="msgs"></ul></div>
     <div class="card"><h2>Formigas</h2><table id="tab"></table></div>
   </div>
 </div>
+<script src="log.js"></script>
 <script>
-let dados = [], mensagens = [], eventos = [], i = 0, timer = null, ultimo = 0;
-const esc = s => String(s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+const $ = id => document.getElementById(id);
+const cv = $('c'), g = cv.getContext('2d');
+const ESTADO = {no_ninho: 'no ninho', a_explorar: 'a explorar', a_regressar: 'a regressar', livre: 'livre', a_ir: 'a caminho', a_levar: 'a levar'};
+let sim = null, mensagens = [], i = 0, timer = null, versao = null;
 
-// texto legível para cada tipo de mensagem (a cadeia relatório -> conselho -> decisão -> ordem é o hand-off)
-function textoMsg(m) {
+function textoMensagem(m) {
   const c = m.conteudo, de = esc(m.de);
   switch (m.tipo) {
-    case 'evento': return textoEvento(m.ev);
-    case 'relatorio': return `<b>${de} → rainha</b>: relatório — ${esc(c.fonte)} em (${c.pos}) com ${c.qtd} un.`;
-    case 'conselho': {
-      const av = Object.entries(c.fontes).map(([f, v]) => `${esc(f)}: ${esc(v.avaliacao)}`).join(', ');
-      return `<b>conselheira → rainha</b>: ${av || 'sem fontes'}<span class="q">“${esc(c.recomendacao)}”</span>`;
-    }
-    case 'decisao': {
-      const at = Object.entries(c.atribuicoes).map(([f, n]) => `${n} → ${esc(f)}`).join(', ');
-      return `<b>rainha decide</b>: ${at}<span class="q">“${esc(c.justificacao)}”</span>`;
-    }
+    case 'relatorio': return `<b>${de} → rainha</b>: ${esc(c.fonte)} em (${c.pos}) com ${c.qtd} un.`;
+    case 'conselho': return `<b>conselheira → rainha</b>: ${Object.entries(c.fontes).map(([f, v]) => esc(f) + ': ' + esc(v.avaliacao)).join(', ') || '—'}<i>“${esc(c.recomendacao)}”</i>`;
+    case 'decisao': return `<b>rainha decide</b>: ${Object.entries(c.atribuicoes).map(([f, n]) => n + ' → ' + esc(f)).join(', ')}<i>“${esc(c.justificacao)}”</i>`;
     case 'ordem': return `<b>rainha → ${esc(m.para)}</b>: ir a ${esc(c.fonte)}`;
     case 'entrega': return `<b>${de} → rainha</b>: entregou ${c.carga} de ${esc(c.fonte)}`;
     case 'fonte_esgotada': return `<b>${de} → rainha</b>: ${esc(c.fonte)} estava vazia`;
-    case 'erro_validacao': return `<b>ERRO (validação)</b>: ${esc(c.erro)}<span class="q">${esc(JSON.stringify(c.resposta))}</span>`;
+    case 'erro_validacao': return `<b>ERRO (validação)</b>: ${esc(c.erro)}<i>${esc(JSON.stringify(c.resposta))}</i>`;
     case 'erro_conselho': return `<b>ERRO (conselheira)</b>: ${esc(c.erro)}`;
     default: return `<b>${de} → ${esc(m.para)}</b>: ${esc(m.tipo)}`;
   }
 }
 function textoEvento(e) {
-  const g = e.genes ? ` (vis. ${e.genes.visao}, vel. ${e.genes.velocidade}, en. ${e.genes.energia} · ${e.sucessos ?? '?'} de ${e.saidas} saídas com comida)` : '';
-  switch (e.resultado) {
-    case 'reproduz': return `<b>nasce ${esc(e.filha)}</b>, filha de ${esc(e.id)}${g} — filha: visão ${e.genes_filha.visao}, vel. ${e.genes_filha.velocidade}, energia ${e.genes_filha.energia} (custou ${e.custo})`;
-    case 'morte': return `<b>morre ${esc(e.id)}</b>${g}`;
-    case 'postura': return `<b>rainha ${esc(e.colonia)} põe um ovo</b>: nasce ${esc(e.id)}${e.mae ? ', filha de ' + esc(e.mae) : ' (genes iniciais)'} — poucas exploradoras (custou ${e.custo})`;
-    case 'fome': return `<b>FOME na colónia ${esc(e.colonia)}</b>: precisava de ${e.consumo} de comida; morreram ${e.mortas.length} (${e.mortas.map(esc).join(', ')})`;
-    case 'sem_stock': return `<b>${esc(e.id)} não se reproduz</b>: stock insuficiente (${e.stock})${g}`;
-    case 'nova_trabalhadora': return `<b>nasce ${esc(e.id)}</b> (trabalhadoras ocupadas ${Math.round(e.ocupacao * 100)}% do período)`;
-    case 'morte_trabalhadora': return `<b>morre ${esc(e.id)}</b> (trabalhadoras só ocupadas ${Math.round(e.ocupacao * 100)}% do período)`;
-    case 'sem_stock_trabalhadora': return `<b>falta uma trabalhadora</b> mas não há stock (${e.stock})`;
-    case 'extincao': return `<b>EXTINÇÃO</b>: ${esc(e.detalhe)}`;
+  const gen = x => x ? ` (vis. ${x.visao ?? '–'}, vel. ${x.velocidade}, en. ${x.energia ?? '–'})` : '';
+  switch (e.e) {
+    case 'nasce': return `<b>nasce ${esc(e.id)}</b>${e.mae ? ', filha de ' + esc(e.mae) : ''}${gen(e.genes)} — ${{reproducao: 'reprodução', rainha: 'a rainha pôs um ovo', ocupacao: 'faltava mão de obra', inicio: 'início'}[e.causa]}`;
+    case 'morre': return `<b>morre ${esc(e.id)}</b> — ${{selecao: `seleção (${e.sucessos} de ${e.saidas} saídas com comida)`, fome: 'fome', dispensada: 'sobrava mão de obra'}[e.causa]}`;
+    case 'sem_stock': return `<b>${e.id ? esc(e.id) + ' não se reproduz' : 'falta uma trabalhadora'}</b>: stock insuficiente (custo ${e.custo})`;
+    case 'extincao': return `<b>EXTINÇÃO da colónia ${esc(e.colonia)}</b>`;
     default: return esc(JSON.stringify(e));
   }
 }
-function desenharMensagens(turno) {
-  // mensagens entre agentes + eventos da evolução, por ordem de turno
-  const ate = mensagens.filter(m => m.turno <= turno)
-    .concat(eventos.filter(e => e.turno <= turno && !['manutencao', 'mutacao'].includes(e.resultado))
-      .map(e => ({turno: e.turno, tipo: 'evento', ev: e})))
-    .sort((a, b) => a.turno - b.turno);
-  $('nmsg').textContent = `(${ate.length} até agora)`;
-  $('msgs').innerHTML = ate.slice(-15).reverse().map(m =>
-    `<li class="${m.tipo.startsWith('erro') ? 'erro' : m.tipo}${m.turno === turno ? ' agora' : ''}">T${m.turno} · ${textoMsg(m)}</li>`).join('')
-    || '<li>ainda nenhuma mensagem</li>';
-}
-const cv = document.getElementById('c'), g = cv.getContext('2d');
-const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const $ = id => document.getElementById(id);
-const corColonia = nome => css(nome === 'A' ? '--colA' : nome === 'B' ? '--colB' : '--mut');
-const ROT = {no_ninho:'no ninho', a_explorar:'a explorar', a_regressar:'a regressar', a_ir:'a caminho', a_levar:'a levar', livre:'livre'};
 
 function desenhar() {
-  const d = dados[i]; if (!d) return;
-  const [W, H] = d.mapa, c = cv.width / Math.max(W, H);
+  const d = sim.turnos[i], [W, H] = sim.inicio.mapa, c = cv.width / Math.max(W, H);
   g.clearRect(0, 0, cv.width, cv.height);
-  g.fillStyle = css('--cel');
-  for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) g.fillRect(x*c+1, y*c+1, c-2, c-2);
+  g.fillStyle = cssVar('--cel');
+  for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) g.fillRect(x * c + 1, y * c + 1, c - 2, c - 2);
   g.textAlign = 'center';
-  for (const n of d.ninhos) {   // um quadrado por colónia, com a letra da colónia
-    const s = Math.max(c, 14);   // ninho sempre visível, mesmo com células pequenas
-    const nx = Math.min(n.pos[0]*c, cv.width - s), ny = Math.min(n.pos[1]*c, cv.height - s);
-    g.fillStyle = corColonia(n.colonia); g.fillRect(nx, ny, s, s);
-    g.fillStyle = '#fff'; g.font = `bold ${s*.7}px system-ui`; g.fillText(n.colonia, nx+s/2, ny+s*.75);
+  for (const [nome, [x, y]] of Object.entries(sim.inicio.ninhos)) {          // ninhos
+    const s = Math.max(c, 14), nx = Math.min(x * c, cv.width - s), ny = Math.min(y * c, cv.height - s);
+    g.fillStyle = corColonia(nome); g.fillRect(nx, ny, s, s);
+    g.fillStyle = '#fff'; g.font = `bold ${s * .7}px system-ui`; g.fillText(nome, nx + s / 2, ny + s * .75);
   }
-  for (const f of d.fontes) {
-    if (!f.qtd) continue;   // fonte esgotada: já não existe no mundo
-    const cx = f.pos[0]*c+c/2, cy = f.pos[1]*c+c/2;
-    g.fillStyle = css('--comida');
-    g.beginPath(); g.arc(cx, cy, c*.3, 0, 7); g.fill();
-    g.fillStyle = '#fff'; g.font = `bold ${c*.3}px system-ui`; g.fillText(f.qtd, cx, cy+c*.1);
+  g.font = `bold ${c * .45}px system-ui`;
+  for (const [, x, y, qtd] of d.fontes) {                                     // fontes
+    g.fillStyle = cssVar('--comida'); g.beginPath(); g.arc(x * c + c / 2, y * c + c / 2, c * .4, 0, 7); g.fill();
+    g.fillStyle = '#fff'; g.fillText(qtd, x * c + c / 2, y * c + c * .66);
   }
-  // formigas na mesma célula ficam ligeiramente deslocadas
-  const vistas = {};
-  d.formigas.forEach(a => {
-    const k = a.pos.join(','); const n = vistas[k] = (vistas[k] || 0) + 1;
-    const cx = a.pos[0]*c + c/2 + (n-1)*c*.18 - (n>1 ? c*.09 : 0), cy = a.pos[1]*c + c/2 - c*.22;
-    // cor = colónia; forma = papel (círculo = exploradora, quadrado = trabalhadora)
-    const cor = corColonia(a.colonia), r = Math.max(c*.13, 3.5);
+  for (const [id, x, y, estado, valor, achado] of d.f) {                     // formigas
+    const cor = corColonia(coloniaDe(id)), r = Math.max(c * .2, 3.5), cx = x * c + c / 2, cy = y * c + c / 2;
+    const expl = eExploradora(id);
     g.fillStyle = cor;
-    if (a.tipo === 'exploradora') { g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill(); }
-    else g.fillRect(cx - r, cy - r, 2*r, 2*r);
-    if (a.tipo === 'exploradora' && a.estado !== 'no_ninho') { g.strokeStyle = cor; g.globalAlpha = .35; const v = a.genes?.visao ?? 1; g.strokeRect((a.pos[0]-v)*c+2, (a.pos[1]-v)*c+2, c*(2*v+1)-4, c*(2*v+1)-4); g.globalAlpha = 1; }
-    if (a.achado || a.carrega) { g.fillStyle = css('--comida'); g.beginPath(); g.arc(cx+c*.1, cy-c*.12, c*.06, 0, 7); g.fill(); }
-  });
-  $('t').textContent = 'turno ' + d.turno + ' / ' + (dados.length-1);
-  // somam-se todas as colónias (por agora só existe uma)
-  const cols = Object.values(d.colonias);
-  const ct = {saidas_com_sucesso: 0, saidas_sem_sucesso: 0}; let stock = 0;
-  for (const k of cols) { ct.saidas_com_sucesso += k.contadores.saidas_com_sucesso; ct.saidas_sem_sucesso += k.contadores.saidas_sem_sucesso; stock += k.stock; }
-  $('ok').firstChild.textContent = ct.saidas_com_sucesso; $('ko').firstChild.textContent = ct.saidas_sem_sucesso;
-  const tot = ct.saidas_com_sucesso + ct.saidas_sem_sucesso; $('pc').firstChild.textContent = tot ? Math.round(100*ct.saidas_sem_sucesso/tot)+'%' : '–';
-  $('rest').firstChild.textContent = d.fontes.reduce((s,f)=>s+f.qtd,0); $('stock').firstChild.textContent = stock;
-  $('tab').innerHTML = '<tr><th>id</th><th>estado</th><th>pos</th><th>energia</th><th>vis.</th><th>vel.</th><th>en.máx</th><th>ger.</th><th>últimas 5</th></tr>' + d.formigas.map(a =>
-    `<tr><td>${a.id}</td><td>${ROT[a.estado]||a.estado}${a.achado?' 🍃':''}</td><td>${a.pos}</td><td>${a.energia ?? '–'}</td><td>${a.genes?.visao ?? '–'}</td><td>${a.genes?.velocidade ?? '–'}</td><td>${a.genes?.energia ?? '–'}</td><td>${a.geracao ?? '–'}</td><td>${a.ultimas ? a.ultimas.map(x => x ? '✓' : '✗').join('') : '–'}</td></tr>`).join('');
-  // evolução: população e visão média (somando colónias), nascimentos e mortes até este turno
-  const expl = d.formigas.filter(a => a.tipo === 'exploradora');
-  const ev = eventos.filter(e => e.turno <= d.turno);
-  $('pop').firstChild.textContent = expl.length;
-  $('ptrab').firstChild.textContent = d.formigas.length - expl.length;
-  $('vis').firstChild.textContent = expl.length ? (expl.reduce((s, a) => s + a.genes.visao, 0) / expl.length).toFixed(2) : '–';
-  $('nasc').firstChild.textContent = ev.filter(e => e.resultado === 'reproduz' || e.resultado === 'nova_trabalhadora').length;
-  $('mort').firstChild.textContent = ev.filter(e => e.resultado === 'morte' || e.resultado === 'morte_trabalhadora').length
-    + ev.filter(e => e.resultado === 'fome').reduce((s, e) => s + e.mortas.length, 0);
-  $('gen').firstChild.textContent = expl.length ? Math.max(...expl.map(a => a.geracao)) : '–';
-  $('mut').firstChild.textContent = ev.filter(e => e.resultado === 'mutacao').length;
-  // uma linha por colónia: população, stock, taxa, genes médios
-  $('coltab').innerHTML = '<tr><th>colónia</th><th>expl.</th><th>trab.</th><th>stock</th><th>sucesso</th><th>vis.</th><th>vel.</th><th>en.</th></tr>' +
-    Object.entries(d.colonias).map(([nome, k]) => {
-      const tt = k.contadores.saidas_com_sucesso + k.contadores.saidas_sem_sucesso, gm = k.genes_medios;
-      return `<tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${corColonia(nome)}"></span> ${nome}${k.n_exploradoras ? '' : ' (extinta)'}</td>` +
-        `<td>${k.n_exploradoras}</td><td>${k.n_trabalhadoras}</td><td>${k.stock}</td><td>${tt ? Math.round(100*k.contadores.saidas_com_sucesso/tt)+'%' : '–'}</td>` +
-        `<td>${gm ? gm.visao : '–'}</td><td>${gm ? gm.velocidade : '–'}</td><td>${gm ? gm.energia : '–'}</td></tr>`;
-    }).join('');
+    if (expl) {
+      g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill();
+      const v = d.genes[id]?.visao ?? 1;
+      if (estado !== 'no_ninho') { g.strokeStyle = cor; g.globalAlpha = .3; g.strokeRect((x - v) * c + 1, (y - v) * c + 1, c * (2 * v + 1) - 2, c * (2 * v + 1) - 2); g.globalAlpha = 1; }
+    } else g.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+    if (expl ? achado : valor > 0) {                                          // leva comida (ou um achado)
+      g.fillStyle = cssVar('--comida'); g.beginPath(); g.arc(cx + r, cy - r, r * .5, 0, 7); g.fill();
+    }
+  }
+  $('t').textContent = `turno ${d.t} / ${sim.turnos.at(-1).t}`;
   $('sl').value = i;
-  desenharMensagens(d.turno);
+  paineis(d);
 }
-function ir(n) { i = Math.max(0, Math.min(dados.length-1, n)); desenhar(); if (i === dados.length-1) parar(); }
+
+function paineis(d) {
+  const media = (ids, gene) => ids.length ? (ids.reduce((s, id) => s + (d.genes[id]?.[gene] ?? 0), 0) / ids.length).toFixed(1) : '–';
+  $('cols').innerHTML = '<tr><th>colónia</th><th>expl.</th><th>trab.</th><th>stock</th><th>sucesso</th><th>visão</th><th>vel.</th><th>energia</th></tr>' +
+    Object.entries(d.c).map(([nome, [stock, ok, ko]]) => {
+      const ex = d.f.filter(a => coloniaDe(a[0]) === nome && eExploradora(a[0])).map(a => a[0]);
+      const tr = d.f.filter(a => coloniaDe(a[0]) === nome && !eExploradora(a[0])).length;
+      return `<tr><td><span class="quad" style="background:${corColonia(nome)}"></span> ${nome}${ex.length ? '' : ' (extinta)'}</td><td>${ex.length}</td><td>${tr}</td><td>${stock}</td>` +
+             `<td>${ok + ko ? Math.round(100 * ok / (ok + ko)) + '%' : '–'}</td><td>${media(ex, 'visao')}</td><td>${media(ex, 'velocidade')}</td><td>${media(ex, 'energia')}</td></tr>`;
+    }).join('');
+  const ate = sim.eventos.filter(e => e.t <= d.t && e.t > 0);
+  const conta = (f) => ate.filter(f).length;
+  $('evo').innerHTML = `<tr><th>nascimentos</th><th>mortes (seleção / fome)</th><th>mutações</th><th>ciclos</th></tr>` +
+    `<tr><td>${conta(e => e.e === 'nasce')}</td><td>${conta(e => e.causa === 'selecao')} / ${conta(e => e.causa === 'fome')}</td><td>${conta(e => e.e === 'muta')}</td><td>${Math.floor(d.t / sim.inicio.ciclo)}</td></tr>`;
+  // mensagens + eventos (as mutações são demasiadas para listar: contam-se acima)
+  const lista = mensagens.filter(m => m.turno <= d.t).slice(-15).map(m => ({t: m.turno, cls: m.tipo.startsWith('erro') ? 'erro' : m.tipo, html: textoMensagem(m)}))
+    .concat(ate.filter(e => e.e !== 'muta').slice(-15).map(e => ({t: e.t, cls: 'evento', html: textoEvento(e)})))
+    .sort((a, b) => a.t - b.t).slice(-15).reverse();
+  $('nmsg').textContent = `(${mensagens.filter(m => m.turno <= d.t).length} mensagens até agora)`;
+  $('msgs').innerHTML = lista.map(m => `<li class="${m.cls}${m.t === d.t ? ' agora' : ''}">T${m.t} · ${m.html}</li>`).join('') || '<li>ainda nada</li>';
+  $('tab').innerHTML = '<tr><th>formiga</th><th>estado</th><th>pos</th><th>energia/carga</th><th>visão</th><th>vel.</th><th>energia máx.</th></tr>' +
+    d.f.map(([id, x, y, estado, v]) => { const gn = d.genes[id] || {};
+      return `<tr><td><span class="quad" style="background:${corColonia(coloniaDe(id))}"></span> ${id}</td><td>${ESTADO[estado] || estado}</td><td>${x},${y}</td><td>${v}</td><td>${gn.visao ?? '–'}</td><td>${gn.velocidade}</td><td>${gn.energia ?? '–'}</td></tr>`; }).join('');
+}
+
+function ir(n) { i = Math.max(0, Math.min(sim.turnos.length - 1, n)); desenhar(); if (i === sim.turnos.length - 1) parar(); }
 function parar() { clearInterval(timer); timer = null; $('pl').textContent = '▶ Play'; }
-function tocar() { if (timer) return parar(); if (i >= dados.length-1) i = 0; $('pl').textContent = '⏸ Pausa'; timer = setInterval(() => ir(i+1), +$('vel').value); }
-let versao = null;   // data+tamanho do ficheiro: só se descarrega o log (dezenas de MB) quando muda
+function tocar() { if (timer) return parar(); if (i >= sim.turnos.length - 1) i = 0; $('pl').textContent = '⏸ Pausa'; timer = setInterval(() => ir(i + 1), +$('vel').value); }
+
 async function carregar() {
   try {
-    const h = await fetch('../logs/turnos.json?t=' + Date.now(), {method:'HEAD', cache:'no-store'});
-    const v = (h.headers.get('Last-Modified') || '') + '|' + (h.headers.get('Content-Length') || '');
+    const v = await versaoDoRegisto();
     if (v === versao) return;
-    versao = v;
-    $('msg').textContent = 'a carregar o log…';
-    const r = await fetch('../logs/turnos.json?t=' + Date.now(), {cache:'no-store'}); const novo = await r.json();
-    {
-      try { mensagens = await (await fetch('../logs/mensagens.json?t=' + Date.now(), {cache:'no-store'})).json(); } catch (e) { mensagens = []; }
-      eventos = novo.flatMap(d => Object.entries(d.colonias).flatMap(([col, c]) => (c.eventos || []).map(e => ({...e, turno: d.turno, colonia: col}))));
-      for (let k = 1; k < novo.length; k++) if (!novo[k].fontes) novo[k].fontes = novo[k-1].fontes;   // fontes só gravadas quando mudam
-      const f = novo[novo.length-1].fim;
-      $('fim').textContent = f ? `· fim no turno ${f.turno}: ${f.resultado}` : '';
-      dados = novo; $('sl').max = dados.length-1; if (i >= dados.length) i = 0; desenhar();
-      $('msg').textContent = 'log atualizado às ' + new Date().toLocaleTimeString('pt-PT');
-    }
-  } catch (e) { $('msg').textContent = 'sem logs/turnos.json — corre py main.py'; }
+    versao = v; $('msg').textContent = 'a carregar a simulação…';
+    [sim, mensagens] = await Promise.all([carregarSimulacao(), carregarMensagens()]);
+    $('sl').max = sim.turnos.length - 1; if (i >= sim.turnos.length) i = 0;
+    $('fim').textContent = sim.fim ? `· fim no turno ${sim.fim.turno}: ${sim.fim.resultado}` : '';
+    $('msg').textContent = `semente ${sim.inicio.semente} · carregado às ${new Date().toLocaleTimeString('pt-PT')}`;
+    desenhar();
+  } catch (e) { $('msg').textContent = e.message; }
 }
-$('pl').onclick = tocar; $('nx').onclick = () => { parar(); ir(i+1); }; $('pr').onclick = () => { parar(); ir(i-1); };
+$('pl').onclick = tocar; $('nx').onclick = () => { parar(); ir(i + 1); }; $('pr').onclick = () => { parar(); ir(i - 1); };
 $('sl').oninput = e => { parar(); ir(+e.target.value); };
 $('vel').onchange = () => { if (timer) { parar(); tocar(); } };
 carregar(); setInterval(carregar, 2000);

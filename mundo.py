@@ -1,74 +1,77 @@
-"""Grelha, ninho e fontes de comida."""
-import config
+"""O mundo partilhado pelas colónias: fontes de comida (reposição e escassez progressiva) e medida de contacto."""
+import config as C
 
 
 def distancia(a, b):
-    """Distância em passos. Anda-se também na diagonal, logo é o máximo dos eixos."""
+    """Passos entre duas células (anda-se também na diagonal)."""
     return max(abs(a[0] - b[0]), abs(a[1] - b[1]))
 
 
+def passo_para(origem, destino):
+    """A célula seguinte no caminho de origem para destino."""
+    return (origem[0] + (destino[0] > origem[0]) - (destino[0] < origem[0]),
+            origem[1] + (destino[1] > origem[1]) - (destino[1] < origem[1]))
+
+
 class Fonte:
+    __slots__ = ("id", "pos", "qtd")
+
     def __init__(self, id, pos, qtd):
         self.id, self.pos, self.qtd = id, pos, qtd
 
 
 class Mundo:
-    """O mundo é partilhado por todas as colónias: grelha, posições dos ninhos e fontes de comida."""
-
-    def __init__(self, rng, ninhos):
+    def __init__(self, rng):
         self.rng = rng
-        self.ninhos = set(ninhos)  # as fontes nunca nascem em cima de um ninho
-        self.fontes = []           # só as fontes com comida (as esgotadas saem da lista)
-        self._por_id = {}          # todas as fontes, incluindo esgotadas (uma trabalhadora pode ir a caminho de uma)
-        self._criadas = 0
-        self.uso = {}              # fonte -> colónias que a encontraram/recolheram neste período (medida de contacto)
-        self.turno = 0             # atualizado pelo ciclo principal (usado pela escassez progressiva)
-        for _ in range(config.N_FONTES):
-            self.nova_fonte()
+        self.turno = 0
+        self.fontes = {}            # fontes com comida, por ordem de criação
+        self.todas = {}             # inclui as esgotadas (uma trabalhadora pode ir a caminho de uma)
+        self.mudou = True           # as fontes mudaram neste turno? (o registo só as grava quando mudam)
+        self.uso = {}               # fonte -> colónias que a usaram neste ciclo (medida de contacto)
+        self.recolhido = {"NO": 0, "NE": 0, "SO": 0, "SE": 0}   # comida recolhida por quadrante
+        for _ in range(C.FONTES_INICIAIS):
+            self._nova_fonte()
+
+    def _nova_fonte(self):
+        """Uma fonte numa célula livre ao acaso (sem ninho nem outra fonte)."""
+        ocupadas = {f.pos for f in self.fontes.values()} | set(C.NINHOS.values())
+        livres = [(x, y) for x in range(C.LARGURA) for y in range(C.ALTURA) if (x, y) not in ocupadas]
+        f = Fonte(f"fonte_{len(self.todas) + 1}", self.rng.choice(livres), self.rng.randint(*C.COMIDA_POR_FONTE))
+        self.fontes[f.id] = self.todas[f.id] = f
+        self.mudou = True
+
+    def fontes_sustentadas(self):
+        """Escassez progressiva: de FONTES_INICIAIS até FONTES_FINAIS no turno TURNO_ESCASSEZ."""
+        frac = min(1.0, self.turno / C.TURNO_ESCASSEZ)
+        return round(C.FONTES_INICIAIS + (C.FONTES_FINAIS - C.FONTES_INICIAIS) * frac)
+
+    def recolher(self, fonte, n):
+        """Tira até n unidades. Se a fonte esgotar, nasce outra enquanto o mundo sustentar mais fontes."""
+        tirado = min(n, fonte.qtd)
+        if not tirado:
+            return 0
+        fonte.qtd -= tirado
+        self.mudou = True
+        q = ("N" if fonte.pos[1] < C.ALTURA / 2 else "S") + ("O" if fonte.pos[0] < C.LARGURA / 2 else "E")
+        self.recolhido[q] += tirado
+        if fonte.qtd == 0:
+            del self.fontes[fonte.id]
+            if len(self.fontes) < self.fontes_sustentadas():
+                self._nova_fonte()
+        return tirado
+
+    def fonte_a_vista(self, pos, raio, ignorar):
+        """A primeira fonte com comida dentro do raio que não esteja em 'ignorar'."""
+        for f in self.fontes.values():
+            if f.id not in ignorar and distancia(pos, f.pos) <= raio:
+                return f
+        return None
 
     def marcar(self, fonte_id, colonia):
         self.uso.setdefault(fonte_id, set()).add(colonia)
 
-    def fechar_periodo(self):
-        """Nº de fontes usadas por mais de uma colónia no período que acabou (= competição direta)."""
+    def fechar_ciclo(self):
+        """Nº de fontes usadas pelas duas colónias no ciclo que acabou (= competição direta)."""
         n = sum(1 for cols in self.uso.values() if len(cols) > 1)
         self.uso = {}
         return n
-
-    def nova_fonte(self):
-        """Cria uma fonte numa célula livre ao acaso (sem ninho nem outra fonte com comida)."""
-        ocupadas = {f.pos for f in self.fontes} | self.ninhos
-        livres = [(x, y) for x in range(config.LARGURA) for y in range(config.ALTURA)
-                  if (x, y) not in ocupadas]
-        self._criadas += 1
-        f = Fonte(f"fonte_{self._criadas}", self.rng.choice(livres),
-                  self.rng.randint(config.QTD_MIN, config.QTD_MAX))
-        self.fontes.append(f)
-        self._por_id[f.id] = f
-        return f
-
-    def fontes_alvo(self):
-        """Nº de fontes que o mundo sustenta neste turno. Com escassez progressiva desce em linha reta de
-        N_FONTES (início) até FONTES_FINAL no turno ESCASSEZ_ATE; depois fica constante."""
-        if not config.ESCASSEZ_ATE:
-            return config.N_FONTES
-        frac = min(1.0, self.turno / config.ESCASSEZ_ATE)
-        return round(config.N_FONTES + (config.FONTES_FINAL - config.N_FONTES) * frac)
-
-    def recolher(self, fonte, n):
-        """Tira até n unidades da fonte. Se esgotar e a reposição estiver ligada, nasce outra noutro sítio
-        (só se o mundo ainda sustentar mais fontes: com escassez progressiva vão deixando de renascer)."""
-        tirado = min(n, fonte.qtd)
-        fonte.qtd -= tirado
-        if tirado and fonte.qtd == 0:
-            self.fontes.remove(fonte)
-            if config.REPOR_FONTES and len(self.fontes) < self.fontes_alvo():
-                self.nova_fonte()
-        return tirado
-
-    def fonte(self, id):
-        return self._por_id[id]
-
-    def fontes_a_vista(self, pos, raio):
-        """Fontes com comida dentro do raio de visão."""
-        return [f for f in self.fontes if distancia(pos, f.pos) <= raio]

@@ -1,11 +1,11 @@
 # Python
 __pycache__/
 
-# Logs gerados por "py main.py" (refazem-se a qualquer momento; turnos.json tem >100 MB)
-logs/turnos.json
-logs/mensagens.json
+# Registos gerados por "py main.py" (refazem-se a qualquer momento)
+logs/simulacao.jsonl
+logs/mensagens.jsonl
 # Ficam no repositório: logs/cache_llm.json (repete a demonstração LLM sem chamar o modelo)
-#                       logs/experimentos.json (resultados da avaliação da configuração final)
+#                       logs/experimentos.json (avaliação da configuração final)
 
 # Não pertence a este projeto
 casa_tiny_glade/

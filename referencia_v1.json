@@ -1,0 +1,130 @@
+{
+ "1": {
+  "turno": 5150,
+  "vencedora": [
+   "B"
+  ],
+  "mensagens": 20942,
+  "hash_mensagens": "6d868ef2b661da5f0f59c1a49d921dc72bd045bb1200afed625b295fd48addc4"
+ },
+ "2": {
+  "turno": 9050,
+  "vencedora": [
+   "A"
+  ],
+  "mensagens": 51525,
+  "hash_mensagens": "a7b6254590beb675e4459bc3be9daa17982eee3ad2ea92a387ce9316fd051938"
+ },
+ "3": {
+  "turno": 6000,
+  "vencedora": [
+   "A"
+  ],
+  "mensagens": 26960,
+  "hash_mensagens": "810cd1103a45d4cd3cd0bd65a8f08e4abf451f8c9522ac2bbc8bb19252968a3d"
+ },
+ "4": {
+  "turno": 5850,
+  "vencedora": [
+   "A"
+  ],
+  "mensagens": 39325,
+  "hash_mensagens": "a6fc7fcde675539b3d9ebfa4f4dbc2fc42d60507a033f34737ce5882587d0467"
+ },
+ "5": {
+  "turno": 5500,
+  "vencedora": [
+   "A"
+  ],
+  "mensagens": 39689,
+  "hash_mensagens": "7514a297c79d4fae8d7009d911fe2e8c63173112f31a6106183603fb5d4db547"
+ },
+ "6": {
+  "turno": 3700,
+  "vencedora": [
+   "B"
+  ],
+  "mensagens": 1548,
+  "hash_mensagens": "60205c88ba39750c698dd036951c0d55b8de948442fc3942f3c84c2252313b52"
+ },
+ "7": {
+  "turno": 13200,
+  "vencedora": [
+   "A"
+  ],
+  "mensagens": 70238,
+  "hash_mensagens": "8e0d6f6c1a8ae3bcebc6e0651df004bc2b5b5e45f0de28f72c4b3a57d148f203"
+ },
+ "8": {
+  "turno": 6250,
+  "vencedora": [
+   "A"
+  ],
+  "mensagens": 32772,
+  "hash_mensagens": "d3342ba92879d11499ca51c3fff5cf151aba501721ee85fb5523db427d5462df"
+ },
+ "9": {
+  "turno": 20450,
+  "vencedora": [
+   "B"
+  ],
+  "mensagens": 166997,
+  "hash_mensagens": "262b8f1eaf3e68993be76a8bcb9678bdb40892c0781b9ea819b86247704a3052"
+ },
+ "10": {
+  "turno": 5300,
+  "vencedora": [
+   "A"
+  ],
+  "mensagens": 23553,
+  "hash_mensagens": "9a4221fabb3600918303c06c551e86f27e433477eaf2332347849b2c81bcb119"
+ },
+ "11": {
+  "turno": 8500,
+  "vencedora": [
+   "B"
+  ],
+  "mensagens": 47919,
+  "hash_mensagens": "c811eac5bef2c7fdbf0189ad027974ee0eb70ba2f9521ee44c4855e600fe76ee"
+ },
+ "12": {
+  "turno": 11950,
+  "vencedora": [
+   "A"
+  ],
+  "mensagens": 75259,
+  "hash_mensagens": "d31294469b20ff6a7dfaa6b8c7afb43fb48a97a57d4955d1985b2fd6b3bf4e6a"
+ },
+ "13": {
+  "turno": 5250,
+  "vencedora": [
+   "B"
+  ],
+  "mensagens": 23744,
+  "hash_mensagens": "d1bac8b1cd37185e14cab98ca7f5c0842ef81144827f51e2a43c26eb6fdb7d68"
+ },
+ "14": {
+  "turno": 11800,
+  "vencedora": [
+   "B"
+  ],
+  "mensagens": 70959,
+  "hash_mensagens": "5c9bbe6a858ebedf543becd7d942eb923d062ed95e132c74b71a05df3f1e0182"
+ },
+ "15": {
+  "turno": 4800,
+  "vencedora": [
+   "B"
+  ],
+  "mensagens": 22646,
+  "hash_mensagens": "5055407756d5ba1ab962d15e4ccea86dd5c2163d3f6173db5b4989a9e28d4f2b"
+ },
+ "16": {
+  "turno": 5850,
+  "vencedora": [
+   "A"
+  ],
+  "mensagens": 31230,
+  "hash_mensagens": "74c9c1898f598bf921e4195e5b78df88494f04d571ca2e1e7c8e3a8d8d927624"
+ }
+}
